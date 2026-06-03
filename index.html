@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO & Social Sharing Meta Tags -->
+    <title>Arun Kumar - Data Analyst Portfolio</title>
+    <meta name="description" content="Portfolio of Arun Kumar, a Data Analyst specializing in SQL, Python, Power BI, and Excel | EDA.">
+    <meta name="keywords" content="Data Analyst, SQL, Python, Power BI, Excel | EDA, Portfolio, Arun Kumar">
+    <meta property="og:title" content="Arun Kumar| Data Analyst">
+    <meta property="og:description" content="I build data dashboards, SQL analytics pipelines, and ML-backed insights to help teams improve business decisions and performance.">
+    <meta property="og:type" content="website">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #9333ea;
+            --secondary: #06b6d4;
+            --dark: #0f172a;
+            --light: #f1f5f9;
+            --text: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #1e1b4b 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Global Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+
+        /* Custom Cursor */
+        @media (hover: hover) and (pointer: fine) {
+            html, body {
+                cursor: none;
+            }
+            a, button, input, textarea, select, .hamburger, .filter-btn, .learn-more, .timeline-more-btn, .close-btn {
+                cursor: none !important;
+            }
+            
+            .cursor-dot {
+                width: 8px;
+                height: 8px;
+                background-color: var(--secondary);
+                position: fixed;
+                top: 0;
+                left: 0;
+                border-radius: 50%;
+                z-index: 9999;
+                pointer-events: none;
+                transform: translate(-50%, -50%);
+                transition: transform 0.2s ease-out;
+            }
+
+            .cursor-outline {
+                width: 40px;
+                height: 40px;
+                border: 2px solid var(--primary);
+                position: fixed;
+                top: 0;
+                left: 0;
+                border-radius: 50%;
+                z-index: 9998;
+                pointer-events: none;
+                transform: translate(-50%, -50%);
+                transition: width 0.2s ease-out, height 0.2s ease-out, background-color 0.2s ease-out, border-color 0.2s ease-out;
+                box-shadow: 0 0 15px rgba(147, 51, 234, 0.4);
+            }
+        }
+        
+        @media (hover: none) or (pointer: coarse) {
+            .cursor-dot, .cursor-outline {
+                display: none !important;
+            }
+        }
+
+        /* Animated Particles Background */
+        .particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(147, 51, 234, 0.5);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            z-index: 10000;
+            pointer-events: none;
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            box-shadow: 0 0 10px var(--secondary), 0 0 5px var(--primary);
+            transition: width 0.1s ease-out;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(147, 51, 234, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--text);
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 10;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: calc(100vh - 60px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .hero-text-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-image {
+            width: 300px;
+            height: 320px;
+            margin: 0;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle at top, rgba(255,255,255,0.18), rgba(147, 51, 234, 0.25));
+            box-shadow: 0 0 50px rgba(147, 51, 234, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--primary) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textShine 4s linear infinite;
+        }
+
+        @keyframes textShine {
+            to {
+                background-position: 200% center;
+            }
+        }
+        
+        .hero .title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .hero-description {
+            max-width: 720px;
+            margin: 0 0 2rem 0;
+            color: rgba(241, 245, 249, 0.85);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .hero-socials {
+            display: flex;
+            justify-content: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-socials a {
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .hero-socials a:hover {
+            color: white;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(147, 51, 234, 0.3);
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 14px 30px rgba(147, 51, 234, 0.18);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 45px rgba(147, 51, 234, 0.25);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(241, 245, 249, 0.25);
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(147, 51, 234, 0.16);
+            border-radius: 16px;
+            padding: 1.8rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--secondary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            color: var(--light);
+        }
+
+        .feature-card p {
+            color: rgba(241, 245, 249, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(147, 51, 234, 0.4);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 0;
+            border-top: 1px solid rgba(147, 51, 234, 0.1);
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            visibility: hidden;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+            visibility: visible;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(147, 51, 234, 0.4);
+            color: var(--text);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 15px rgba(147, 51, 234, 0.3);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(30, 27, 75, 0.5);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.2);
+        }
+
+        .project-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-summary {
+            margin-bottom: 1.5rem;
+            color: rgba(241, 245, 249, 0.85);
+            line-height: 1.7;
+        }
+
+        .learn-more {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: auto;
+            padding: 0.75rem 1.2rem;
+            background: transparent;
+            border: 1px solid rgba(147, 51, 234, 0.4);
+            color: var(--text);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            width: fit-content;
+            gap: 0.5rem;
+        }
+
+        .learn-more:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .project-details {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.4s ease;
+        }
+
+        .project-card.active .project-details {
+            max-height: 240px;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .project-tags span {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            color: var(--secondary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .project-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.2), rgba(6, 182, 212, 0.2));
+            border: 1px solid rgba(147, 51, 234, 0.3);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .skill-card:hover {
+            transform: scale(1.05);
+            border-color: var(--secondary);
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.3), rgba(6, 182, 212, 0.3));
+        }
+
+        .skill-card h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Certifications Section */
+        .certifications-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-card {
+            background: rgba(30, 27, 75, 0.5);
+            border: 2px solid rgba(147, 51, 234, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cert-card:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2);
+        }
+
+        .cert-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .cert-card h3 {
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .cert-card p {
+            font-size: 0.9rem;
+            color: rgba(226, 232, 240, 0.7);
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: rgba(30, 27, 75, 0.5);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .contact-item a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-form {
+            background: rgba(30, 27, 75, 0.55);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            display: grid;
+            gap: 1rem;
+            max-width: 680px;
+            margin: 2rem auto 0;
+        }
+
+        .contact-form label {
+            color: rgba(241, 245, 249, 0.75);
+            font-size: 0.95rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            color: rgba(241, 245, 249, 0.95);
+            border-radius: 12px;
+            padding: 0.95rem 1rem;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: fit-content;
+            margin-top: 0.5rem;
+        }
+
+        .contact-form .small-note {
+            color: rgba(241, 245, 249, 0.7);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .success-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(30, 27, 75, 0.98);
+            border: 2px solid rgba(6, 182, 212, 0.5);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            z-index: 9999;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+            animation: popupIn 0.4s ease-out;
+            display: none;
+        }
+
+        .success-popup.show {
+            display: block;
+        }
+
+        @keyframes popupIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -55%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .success-popup h3 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .success-popup p {
+            color: rgba(241, 245, 249, 0.85);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .success-popup .close-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .success-popup .close-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .contact-item a:hover {
+            color: var(--primary);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about-section {
+            background: rgba(30, 27, 75, 0.4);
+            padding: 4rem 0;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: rgba(226, 232, 240, 0.9);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(147, 51, 234, 0.1);
+            border: 1px solid rgba(147, 51, 234, 0.3);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(147, 51, 234, 0.2);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: rgba(226, 232, 240, 0.7);
+            margin-top: 0.5rem;
+        }
+
+        /* Experience Section */
+        .experience-section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .timeline {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 2rem;
+            margin: 0 auto;
+            padding: 2rem 1rem 3rem 1rem;
+            scroll-snap-type: x mandatory;
+            align-items: flex-start;
+            scrollbar-width: thin;
+            scrollbar-color: var(--secondary) rgba(15, 23, 42, 0.5);
+        }
+
+        .timeline::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .timeline::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 4px;
+        }
+
+        .timeline::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+
+        .timeline::before {
+            display: none;
+        }
+
+        .timeline-item,
+        .timeline-item:nth-child(odd),
+        .timeline-item:nth-child(even) {
+            flex: 0 0 350px;
+            width: 350px;
+            padding: 0;
+            left: 0;
+            text-align: left;
+            scroll-snap-align: center;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .timeline-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-marker {
+            display: none;
+        }
+
+        .timeline-content {
+            background: rgba(30, 27, 75, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.4s ease;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.1), rgba(6, 182, 212, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--secondary);
+            box-shadow: 0 15px 35px rgba(147, 51, 234, 0.2), 0 0 20px rgba(6, 182, 212, 0.2);
+        }
+
+        .timeline-content:hover::before {
+            opacity: 1;
+        }
+
+        .timeline-content > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-header {
+            flex-direction: row;
+        }
+
+        .timeline-company {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-company {
+            flex-direction: row;
+        }
+
+        .timeline-icon {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .timeline-company h4 {
+            font-size: 1.25rem;
+            color: var(--light);
+            margin: 0;
+        }
+
+        .timeline-date {
+            background: rgba(147, 51, 234, 0.15);
+            border: 1px solid rgba(147, 51, 234, 0.3);
+            color: var(--secondary);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-family: monospace;
+            white-space: nowrap;
+        }
+
+        .timeline-title {
+            font-size: 1.35rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .timeline-desc {
+            color: rgba(226, 232, 240, 0.85);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .timeline-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-tags {
+            justify-content: flex-start;
+        }
+
+        .timeline-tags span {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            color: var(--secondary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-tags span:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(147, 51, 234, 0.3);
+        }
+
+        .timeline-more {
+            margin-top: 1rem;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.4s ease, opacity 0.4s ease, margin 0.4s ease;
+            opacity: 0;
+        }
+
+        .timeline-content.expanded .timeline-more {
+            max-height: 300px;
+            opacity: 1;
+            margin-top: 1rem;
+            border-top: 1px solid rgba(147, 51, 234, 0.2);
+            padding-top: 1rem;
+        }
+        
+        .timeline-content.expanded .timeline-more p {
+            color: rgba(226, 232, 240, 0.85);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .timeline-more-btn {
+            background: transparent;
+            border: none;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            padding: 0;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-more-btn {
+            margin-left: 0;
+        }
+
+        .timeline-more-btn:hover {
+            color: var(--primary);
+        }
+
+        .timeline-more-btn::after {
+            content: '▼';
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content.expanded .timeline-more-btn::after {
+            transform: rotate(180deg);
+        }
+
+        /* Enhanced Skills with Progress Bars */
+        .skill-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(147, 51, 234, 0.2);
+            border-radius: 3px;
+            margin: 1rem 0 0.5rem;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 3px;
+            transition: width 0.6s ease;
+        }
+
+        .proficiency {
+            display: block;
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(147, 51, 234, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(147, 51, 234, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid rgba(147, 51, 234, 0.2);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                text-align: center;
+                border-bottom: 1px solid rgba(147, 51, 234, 0.2);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.4s ease-in-out;
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 2.5rem;
+            }
+
+            .hero-text-content {
+                text-align: center;
+            }
+
+            .hero-image {
+                width: 220px;
+                height: 220px;
+            }
+
+            .hero-description {
+                margin: 0 auto 2rem auto;
+            }
+
+            .hero-socials, .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .timeline {
+                padding: 1rem 0 2rem 0;
+            }
+            
+            .timeline-item,
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                flex: 0 0 85vw;
+                width: 85vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scroll-progress"></div>
+    </div>
+
+    <!-- Animated Particles Background -->
+    <div class="particles-bg" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">ARUN</div>
+        <div class="hamburger" aria-label="Toggle Navigation" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-image">
+                        <img src="Arun.png" alt="Arun Kumar">
+                    </div>
+                    <div class="hero-text-content">
+                        <h1>Arun Kumar</h1>
+                        <p class="title">Data Analyst | SQL | Python | Power BI | Excel | EDA</p>
+                        <p class="hero-description">Data Analyst with hands-on experience in SQL, Python, Power BI, Excel, and Exploratory Data Analysis (EDA). Skilled in transforming raw data into actionable insights through dashboards, KPI tracking, reporting, and business analytics. Passionate about solving business problems using data-driven decision making.</p>
+                        <div class="hero-socials">
+                            <a href="https://github.com/aruncoder22" target="_blank" title="GitHub"><span style="font-size: 1.2rem;">💻</span> GitHub</a>
+                            <a href="https://linkedin.com/in/aruncoder22" target="_blank" title="LinkedIn"><span style="font-size: 1.2rem;">🔗</span> LinkedIn</a>
+                            <a href="mailto:arunkumarjamuaon@gmail.com" title="Email"><span style="font-size: 1.2rem;">✉️</span> Email</a>
+                        </div>
+                        <div class="hero-buttons">
+                            <a href="#contact" class="cta-button">Get In Touch</a>
+                            <a href="#projects" class="cta-button secondary">View Projects</a>
+                            <a href="resume.pdf" target="_blank" class="cta-button secondary" style="border-color: var(--primary);">📄 Download Resume</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section fade-in-section" id="about">
+            <div class="container">
+                <h2>About Me</h2>
+                <div class="about-content">
+                    <p>I'm an aspiring Data Analyst with strong skills in Power BI, SQL, Python, Excel and EDA. I specialize in translating raw data into actionable stories, building dashboards, and delivering results that support data-driven business growth.</p>
+                    <p>I have worked on projects including Amazon Sales Analysis & Admin Dashboard, Car Price Analysis, and E-Commerce SQL Analysis. Passionate about solving business problems using data-driven decision making and delivering meaningful insights through data visualization.I bring hands-on experience from my roles as a Power BI 
+                        Intern at Emerging Technologies. Through this internships, I have completed impactful work in analytics, reporting and visualization. 
+I am actively seeking Data Analyst / Business Analyst roles where I can contribute quickly and learn continuously.</p>
+
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3>Data Storytelling</h3>
+                            <p>Turn complex information into clear, business-ready visual narratives that drive decisions.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Dashboard Excellence</h3>
+                            <p>Build interactive Power BI dashboards focused on KPIs, trends, and performance.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Python Data Analysis</h3>
+                            <p>Perform data cleaning, EDA, visualization, and trend Analysis using Pandas, NumPy, Matplotlib and Seaborn.</p>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">16+</div>
+                            <div class="stat-label">GitHub Repositories</div>
+                        </div>
+                        <div class="stat-card">
+                        <div class="stat-number">4+</div>
+                            <div class="stat-label">Certifications</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">68</div>
+                            <div class="stat-label">GitHub Contributions</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="experience-section fade-in-section" id="experience">
+            <div class="container">
+                <h2>Experience</h2>
+                <div class="timeline">
+
+                    <!-- Item 1 -->
+                    <div class="timeline-item fade-in-section">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div class="timeline-company">
+                                    <div class="timeline-icon">💼</div>
+                                    <h4>Emerging Technologies</h4>
+                                </div>
+                                <span class="timeline-date">Feb 2026 - Mar 2026</span>
+                            </div>
+                            <h3 class="timeline-title">Power BI Intern</h3>
+                            <p class="timeline-desc">Performed data preparation, analysis visualization and creat dashboard  to generate meaningful business insights. Worked with datasets to support analytical decision-making and reporting processes.</p>
+                            <div class="timeline-tags">
+                                <span>Python</span><span>Power BI</span><span>Excel</span><span>Pandas</span>
+                            </div>
+                            <button class="timeline-more-btn">Learn More</button>
+                            <div class="timeline-more">
+                                <p> Collected, cleaned, and transformed data using Power Query for analysis and reporting.
+                                    Designed and developed interactive Power BI dashboards to monitor KPIs and business performance.
+                                 Created DAX measures and calculated columns to generate meaningful business insights.
+Performed data modeling by establishing relationships between multiple datasets.Analyzed customer and business data to identify trends,
+ patterns, and opportunities. Presented insights through visualizations to support data-driven decision-making.
+Collaborated with team members to understand business requirements and translate them into dashboards.</p>
+                            </div>
+                        </div>
+                    </div>              
+
+                  
+
+
+
+                    <!-- Item 7 -->
+                    <div class="timeline-item fade-in-section">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div class="timeline-company">
+                                    <div class="timeline-icon">🎓</div>
+                                    <h4>Education</h4>
+                                </div>
+                                <span class="timeline-date">2022 - 2025</span>
+                            </div>
+                            <h3 class="timeline-title">BCA (Computer Application)</h3>
+
+                            <p class="timeline-desc">Studying data analytics,SQL, Excel, EDA, Python, VBA and business systems while applying learning through real-world data projects and capstone assignments.</p>
+                            <div class="timeline-tags">
+                                <span>Analytics</span><span>Excel</span><span>SQL</span><span>Python</span><span>Business Systems</span>
+                            </div>
+                            <button class="timeline-more-btn">Learn More</button>
+                            <div class="timeline-more">
+                                <p>Maintaining a strong academic record with coursework focused on database management, VBA project such as liberary management.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects-section fade-in-section" id="projects">
+            <div class="container">
+                <h2>Featured Projects</h2>
+                <div class="project-filters">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="analytics">Data Analytics</button>
+                    <button class="filter-btn" data-filter="EDA">Python | EDA</button>
+                    <button class="filter-btn" data-filter="Power BI">Power BI</button>
+                    <button class="filter-btn" data-filter="ML">Ml</button>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card" data-domain="analytics">
+                        <div class="project-icon">📊</div>
+                        <h3>Amazon Sales Anasysis & Admin Dashboard</h3>
+                        <p class="project-summary"> Power BI dashboard tracking  sales market growth sales data to identify revenue, profit, loss, category-wise performance, city-wise trends, regional performance, and yearly growth using Python, Excel, and Power BI.</p>
+                        <button type="button" class="learn-more">Learn More</button>
+                        <div class="project-details">
+                            <p>Built with Power BI and Excel, this project includes KPIs, trend charts, and interactive visuals for Sales market analytics.</p>
+                            <div class="project-tags">
+                                <span>Power BI</span>
+                                <span>Excel</span>
+                                <span>Python</span>
+                                <span><a href= "https://github.com/aruncoder22/Amazon_Sales_Analysis_Admin_Dashboard" target="_blank" style="color: var(--secondary); text-decoration: none;">View Repo</a></span>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="project-card" data-domain="Power BI">
+                        <div class="project-icon">💻</div>
+                        <h3>AI Job Market Dashboard</h3>
+                        <p class="project-summary">End-to-end analytics dashboard for Ai job market, insights It provides insights into job roles, salaries, skills demand, and hiring patterns.using python and Power BI.</p>
+                        <button type="button" class="learn-more">Learn More</button>
+                        <div class="project-details">
+                            <p>Includes data preparation, Python-assisted analysis, DAX measures, and visuals for financial decision support.</p>
+                            <div class="project-tags">
+                                <span>Excel</span>
+                                <span>Power BI</span>
+                                <span>Python</span>
+                                <span><a href="https://github.com/aruncoder22/AI-Job-Market-Dashboard.git" target="_blank" style="color: var(--secondary); text-decoration: none;">View Repo</a></span>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="project-card" data-domain="Power BI">
+                        <div class="project-icon">✨</div>
+                        <h3>Social Media Content Performance Dashboard</h3>
+                        <p class="project-summary">Dashboard for tracking Instagram, Facebook, Snapchat and Twitter content metrics, engagement performance, and growth patterns.</p>
+                        <button type="button" class="learn-more">Learn More</button>
+                        <div class="project-details">
+                            <p>Created interactive visualizations to compare post engagement, hashtags, and audience reach for campaign optimization.</p>
+                            <div class="project-tags">
+                                <span>Data Visualization</span>
+                                <span>Dashboard</span> 
+                                <span>Excel</span>
+                                <span>Social Media</span>
+                                <span><a href="https://github.com/aruncoder22/Social-Media-Analysis" target="_blank" style="color: var(--secondary); text-decoration: none;">View Repo</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card" data-domain="analytics">
+                        <div class="project-icon">👥</div>
+                        <h3>Customer Behavior Analytics</h3>
+                        <p class="project-summary">This project analyzes customer shopping behavior using transactional data from 3,900 purchases across multiple product categories. The objective is to uncover customer spending patterns, product preferences, subscription behavior, and revenue-driving factors to support data-driven business decisions.</p>
+                        <button type="button" class="learn-more">Learn More</button>
+                        <div class="project-details">
+                            <p>Developed using data analysis techniques and visualization tools to provide actionable insights into customer journeys.</p>
+                            <div class="project-tags">
+                                <span>Analytics</span>
+                                <span>Dashboard</span>
+                                <span>PostgreSql</span>
+                                <span>Customer Insights</span>
+                                <span><a href="https://github.com/aruncoder22/Customer_Behavior_Analysis" target="_blank" style="color: var(--secondary); text-decoration: none;">View Repo</a></span>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="project-card" data-domain="EDA">
+                        <div class="project-icon">🚢</div>
+                        <h3>Titanic Project</h3>
+                        <p class="project-summary"> This project analyzes the Titanic disaster dataset to understand passenger survival patterns based on factors such as gender, age, class, and fare.</p>
+                        <button type="button" class="learn-more">Learn More</button>
+                        <div class="project-details">
+                            <p>Explored diverse datasets to uncover patterns in  who  is survived along to child, male and female.</p>
+                            <div class="project-tags">
+                                <span>Data Visualization</span>
+                                <span>Python</span>
+                                <span>matplotlib Seaboarn</span>
+                                <span><a href="https://github.com/aruncoder22/Titanic-Project-EDA.git" target="_blank" style="color: var(--secondary); text-decoration: none;">View Repo</a></span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="project-card" data-domain="EDA">
+                        <div class="project-icon">🚗</div>
+                        <h3>Car Price Analysis</h3>
+                        <p class="project-summary">"This project analyzes a car price dataset to understand the impact of factors such as model, engine, and fuel type on vehicle prices and sales performance.</p>
+                        <button type="button" class="learn-more">Learn More</button>
+                        <div class="project-details">
+                            <p>  Performed exploratory data analysis (EDA) to uncover sales trends, identify the highest-selling company each year, and compare performance across different companies</p>
+                            <div class="project-tags">
+                                <span>Data Visualization</span>
+                                <span>Python</span>
+                                <span>matplotlib Seaboarn</span>
+                                <span><a href="https://github.com/aruncoder22/Car_Data_Analysis.git" target="_blank" style="color: var(--secondary); text-decoration: none;">View Repo</a></span>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="project-card" data-domain="EDA">
+                        <div class="project-icon">🍽️</div>
+                        <h3>Zomato Analytics</h3>
+                        <p class="project-summary">Data analysis project exploring Zomato restaurant data, analyzing pricing, ratings, and location trends.</p>
+                        <button type="button" class="learn-more">Learn More</button>
+                        <div class="project-details">
+                            <p>Explored diverse datasets to uncover patterns in restaurant performance, popular cuisines, and customer preferences.</p>
+                            <div class="project-tags">
+                                <span>Data Analysis</span>
+                                <span>Python</span>
+                                <span>Visualization</span>
+                                <span><a href="https://github.com/aruncoder22/Zomato_Project_with_Visulization" target="_blank" style="color: var(--secondary); text-decoration: none;">View Repo</a></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-domain="ML">
+                        <div class="project-icon">🤖</div>
+                        <h3>Customer Churn Prediction</h3>
+                        <p class="project-summary">Ml model to predict customer churn with Python, scikit-learn, and business risk insights.</p>
+                        <button type="button" class="learn-more">Learn More</button>
+                        <div class="project-details">
+                            <p>Implemented data preprocessing, model training, evaluation, and strategy recommendations for churn reduction.</p>
+                            <div class="project-tags">
+                                <span>Python</span>
+                                <span>Scikit-Learn</span>
+                                <span>ML</span>
+                                <span><a href="https://github.com/aruncoder22/Customer-Churn-Project-ML.git" target="_blank" style="color: var(--secondary); text-decoration: none;">View Repo</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card" data-domain="ML">
+                        <div class="project-icon"> 🪙</div>
+                        <h3>Loan Approval Project </h3>
+                        <p class="project-summary"> Predict whether a loan application will be approved based on applicant details such as income, credit score, loan amount, and employment status.</p>
+                        <button type="button" class="learn-more">Learn More</button>
+                        <div class="project-details">
+                            <p>Built with Python and Ml his project demonstrates how Machine Learning can be used to automate loan approval prediction. By analyzing applicant financial data, the model helps improve decision-making and reduces manual effort in the loan approval process.</p>
+                            <div class="project-tags">
+                                <span>Python</span>
+                                <span>Scikit-learn</span>
+                                <span>Data Preprocessing</span>
+                                <span><a href="https://github.com/aruncoder22/Loan-Approval-Project-ML.git" target="_blank" style="color: var(--secondary); text-decoration: none;">View Repo</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card" data-domain="ML">
+                        <div class="project-icon">📱</div>
+                        <h3>Mobile Price Prediction</h3>
+                        <p class="project-summary"> Machine learning model designed to predict mobile Price based on information.</p>
+                        <button type="button" class="learn-more">Learn More</button>
+                        <div class="project-details">
+                            <p>Predict the price of mobile based on various features such as battery power, RAM, internal memory, screen dimensions, camera quality,
+                                 and likely price category of a mobile device.</p>
+                            <div class="project-tags">
+                                <span>Python</span>
+                                <span>ML</span>
+                                <span>Image Processing</span>
+                                <span><a href="https://github.com/aruncoder22/Mobile_Price_Prediction.git" target="_blank" style="color: var(--secondary); text-decoration: none;">View Repo</a></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-domain="Power BI">
+                        <div class="project-icon">📱</div>
+                        <h3>Mobile Sales Dashboard</h3>
+                        <p class="project-summary"> Developed Mobile Sales Dashboard in Power BI to analyze sales performance, identify sales patterns, track quantity sold and customer purchasing behavior across different brands, models, and regions.</p>
+                        <button type="button" class="learn-more">Learn More</button>
+                        <div class="project-details">
+                            <p>Selling the mobile phones of various features such as battery power, RAM, internal memory, camera quality,
+                                 and connectivity options to determine the most likely price category of a mobile device.</p>
+                            <div class="project-tags">
+                                <span>Python</span>
+                                <span>Excel | EDA</span>
+                                <span>Image Processing</span>
+                                <span><a href="https://github.com/aruncoder22/Mobile-Sales-Dashboard-Power-Bi.git" target="_blank" style="color: var(--secondary); text-decoration: none;">View Repo</a></span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <p style="text-align:center; margin-top: 2rem; color: rgba(241,245,249,0.75);">Explore more repositories and readmes on <a href="https://github.com/aruncoder22" target="_blank" style="color: var(--secondary); text-decoration: underline;">GitHub</a>.</p>
+            </div>
+        </section>
+
+
+
+        <!-- Skills Section -->
+        <section class="skills-section fade-in-section" id="skills">
+            <div class="container">
+                <h2>Technical Skills</h2>
+                <div class="skills-grid">
+
+                    <div class="skill-card">
+                        <h3>SQL</h3>
+                        <p>Advanced database querying, optimization, and ETL.</p>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="95%" style="width: 0%;"></div>
+                        </div>
+                        <span class="proficiency">Advanced (95%)</span>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>Python</h3>
+                        <p>Data analysis, automation, and modeling.</p>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="90%" style="width: 0%;"></div>
+                        </div>
+                        <span class="proficiency">Advanced (90%)</span>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Power BI</h3>
+                        <p>Interactive dashboards, KPIs, and reporting.</p>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="92%" style="width: 0%;"></div>
+                        </div>
+                        <span class="proficiency">Advanced (92%)</span>
+                    </div>
+                    <!-- <div class="skill-card">
+                        <h3>Tableau</h3>
+                        <p>Visual analytics and storytelling.</p>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="88%" style="width: 0%;"></div>
+                        </div>
+                        <span class="proficiency">Proficient (88%)</span>
+                    </div> -->
+                    <div class="skill-card">
+                        <h3>MySQL</h3>
+                        <p>Database management and HeatWave implementation.</p>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="90%" style="width: 0%;"></div>
+                        </div>
+                        <span class="proficiency">Advanced (90%)</span>
+                    </div>
+                    <div class="skill-card">
+                        <h3>EDA</h3>
+                        <p> Data cleaning, Checking missing values and Data visualization.</p>
+                        <div class="skill-bar">
+
+
+
+                            <div class="skill-progress" data-width="80%" style="width: 0%;"></div>
+                        </div>
+                        <span class="proficiency">Proficient (80%)</span>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Advanced Excel</h3>
+                        <p>PivotTables, Power Query, Macros, and Data Modeling.</p>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="95%" style="width: 0%;"></div>
+                        </div>
+                        <span class="proficiency">Advanced (90%)</span>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Git & GitHub</h3>
+                        <p>Version control, repository management, and collaboration.</p>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="85%" style="width: 0%;"></div>
+                        </div>
+                        <span class="proficiency">Proficient (85%)</span>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Statistics</h3>
+                        <p>A/B testing, hypothesis testing, and Descriptive Statistics.</p>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="85%" style="width: 0%;"></div>
+                        </div>
+                        <span class="proficiency">Proficient (80%)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section class="certifications-section fade-in-section" id="certifications">
+            <div class="container">
+                <h2>Certifications</h2>
+                <div class="certifications-list">
+                    <div class="cert-card">
+                        <div class="cert-icon">🎓</div>
+                        <div>
+                            <h3>Data Analysis with Python</h3>
+                            <p> Udemy </p>
+                        </div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">📊</div>
+                        <div>
+                            <h3> Google Data Analytics</h3>
+                            <p>Coursera</p>
+                        </div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">📉</div>
+                        <div>
+                            <h3>Power BI</h3>
+                            <p> Emerging Technologies</p>
+                        </div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">🤖</div>
+                        <div>
+                            <h3>Python</h3>
+                            <p>Reveving India </p>
+                        </div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">💾</div>
+                        <div>
+                            <h3>Database and SQL</h3>
+                            <p>Infosys</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-icon">💽</div>
+                        <div>
+                            <h3>SQL(Intermediate)</h3>
+                            <p>HackerRank</p>
+                        </div>
+                    </div>    
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section fade-in-section" id="contact">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <h3>Email</h3>
+                        <a href="mailto:arunkumarjamuaon@gmail.com">arunkumarjamuaon@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <h3>Location</h3>
+                        <p>Mehdipatnam, Hyderabad India </p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🔗</div>
+                        <h3>Profiles</h3>
+                        <p><a href="https://github.com/aruncoder22" target="_blank">GitHub</a> • <a href="https://linkedin.com/in/aruncoder22" target="_blank">LinkedIn</a></p>
+                    </div>
+                </div>
+
+                <form id="contact-form" class="contact-form" action="https://formsubmit.co/arunkumarjamuaon@gmail.com" method="POST">
+                    <!-- FormSubmit Configuration -->
+                    <input type="hidden" name="_subject" value="New Portfolio Message!">
+                    <input type="hidden" name="_captcha" value="false">
+
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Your email" required>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Write a quick message" required></textarea>
+
+                    <button type="submit" class="cta-button" id="submit-btn">Send Message</button>
+                    <p class="small-note" id="form-status" style="display: none;">✓ Message sent! I'll get back to you soon.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Success Popup -->
+    <div id="success-popup" class="success-popup">
+        <h3>✓ Message Sent!</h3>
+        <p>Thank you for reaching out. I'll get back to you within 24 hours.</p>
+        <button class="close-btn" id="close-popup-btn">Close</button>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" title="Go to top">↑</button>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Arun Kumar. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Generate animated particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 4 + 2;
+                const left = Math.random() * window.innerWidth;
+                const duration = Math.random() * 10 + 15;
+                const delay = Math.random() * 5;
+                
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = left + 'px';
+                particle.style.bottom = '-10px';
+                particle.style.animationDuration = duration + 's';
+                particle.style.animationDelay = delay + 's';
+                
+                // Alternate between purple and cyan
+                if (Math.random() > 0.5) {
+                    particle.style.background = 'rgba(6, 182, 212, 0.5)';
+                }
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        if (cursorDot && cursorOutline && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            window.addEventListener('mousemove', function(e) {
+                const posX = e.clientX;
+                const posY = e.clientY;
+
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+
+                cursorOutline.animate({
+                    left: `${posX}px`,
+                    top: `${posY}px`
+                }, { duration: 500, fill: "forwards" });
+            });
+
+            // Add hover effects for interactive elements
+            const interactiveElements = document.querySelectorAll('a, button, input, textarea, .hamburger, .filter-btn, .project-card, .skill-card, .timeline-content, .contact-item, .feature-card, .cert-card, .stat-card');
+            
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursorOutline.style.width = '60px';
+                    cursorOutline.style.height = '60px';
+                    cursorOutline.style.backgroundColor = 'rgba(6, 182, 212, 0.1)';
+                    cursorOutline.style.borderColor = 'var(--secondary)';
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorOutline.style.width = '40px';
+                    cursorOutline.style.height = '40px';
+                    cursorOutline.style.backgroundColor = 'transparent';
+                    cursorOutline.style.borderColor = 'var(--primary)';
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
+                });
+            });
+        }
+
+        // Mobile Hamburger Menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-links');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+        }
+
+        // Smooth scroll for navigation links
+        const navLinks = document.querySelectorAll('nav ul li a[href^="#"]');
+
+        navLinks.forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // Close mobile menu if open when a link is clicked
+                if (hamburger && navMenu) {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                }
+
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('main section[id]');
+            const scrollPosition = window.scrollY + window.innerHeight / 3;
+
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const link = document.querySelector(`nav ul li a[href="#${section.id}"]`);
+
+                if (link) {
+                    if (scrollPosition >= top && scrollPosition < top + height) {
+                        navLinks.forEach(item => item.classList.remove('active'));
+                        link.classList.add('active');
+                    }
+                }
+            });
+        }
+
+        // Back to top button visibility
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Consolidated Scroll Event with requestAnimationFrame for performance
+        let isScrolling = false;
+        window.addEventListener('scroll', () => {
+            if (!isScrolling) {
+                window.requestAnimationFrame(() => {
+                    // Back to top button visibility
+                    if (window.scrollY > 400) {
+                        backToTopBtn.classList.add('show');
+                    } else {
+                        backToTopBtn.classList.remove('show');
+                    }
+
+                    // Scroll Progress Bar Logic
+                    const scrollPx = document.documentElement.scrollTop;
+                    const winHeightPx = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    document.getElementById('scroll-progress').style.width = `${(scrollPx / winHeightPx) * 100}%`;
+
+                    updateActiveNav();
+                    isScrolling = false;
+                });
+                isScrolling = true;
+            }
+        }, { passive: true });
+        window.addEventListener('load', () => {
+            updateActiveNav();
+            createParticles();
+
+            // Scroll Animation Observer
+            const observerOptions = {
+                threshold: 0.15
+            };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        
+                        // Animate skill bars if they exist in this section
+                        const skillBars = entry.target.querySelectorAll('.skill-progress');
+                        skillBars.forEach(bar => {
+                            setTimeout(() => {
+                                bar.style.width = bar.getAttribute('data-width');
+                            }, 300); // 300ms delay for a better effect after the section fades in
+                        });
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-section').forEach(section => {
+                observer.observe(section);
+            });
+
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', async function (event) {
+                    event.preventDefault();
+                    const submitBtn = document.getElementById('submit-btn');
+                    submitBtn.textContent = 'Sending...';
+                    submitBtn.disabled = true;
+
+                    const formData = new FormData(this);
+
+                    try {
+                        const response = await fetch('https://formsubmit.co/ajax/arunkumarjamuaon@gmail.com', {
+                            method: 'POST',
+                            body: formData,
+                            headers: {
+                                'Accept': 'application/json'
+                            }
+                        });
+
+                        if (response.ok) {
+                            contactForm.reset();
+                            submitBtn.textContent = 'Send Message';
+                            submitBtn.disabled = false;
+                            showSuccessPopup();
+                        } else {
+                            submitBtn.textContent = 'Try Again';
+                            submitBtn.disabled = false;
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        submitBtn.textContent = 'Try Again';
+                        submitBtn.disabled = false;
+                    }
+                });
+
+                const closeBtn = document.getElementById('close-popup-btn');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', function () {
+                        document.getElementById('success-popup').classList.remove('show');
+                    });
+                }
+            }
+
+            const learnMoreButtons = document.querySelectorAll('.learn-more');
+            learnMoreButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const projectCard = this.closest('.project-card');
+                    projectCard.classList.toggle('active');
+                    this.textContent = projectCard.classList.contains('active') ? 'Show Less' : 'Learn More';
+                });
+            });
+
+            // Timeline Expand Animation
+            const timelineBtns = document.querySelectorAll('.timeline-more-btn');
+            timelineBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const content = this.closest('.timeline-content');
+                    content.classList.toggle('expanded');
+                    this.textContent = content.classList.contains('expanded') ? 'Show Less' : 'Learn More';
+                });
+            });
+
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            if (filterBtns.length > 0) {
+                filterBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        filterBtns.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+
+                        const filter = btn.getAttribute('data-filter');
+                        
+                        // Fade out all cards
+                        projectCards.forEach(card => {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.9)';
+                        });
+
+                        setTimeout(() => {
+                            projectCards.forEach(card => {
+                                if (filter === 'all' || card.getAttribute('data-domain') === filter) {
+                                    card.style.display = 'flex';
+                                    setTimeout(() => {
+                                        card.style.opacity = '1';
+                                        card.style.transform = 'scale(1)';
+                                    }, 50);
+                                } else {
+                                    card.style.display = 'none';
+                                }
+                            });
+                        }, 300);
+                    });
+                });
+            }
+
+            // 3D Tilt Effect for Project and Skill Cards
+            if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                const tiltCards = document.querySelectorAll('.project-card, .skill-card');
+                
+                tiltCards.forEach(card => {
+                    card.addEventListener('mousemove', function(e) {
+                        const rect = this.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        
+                        const centerX = rect.width / 2;
+                        const centerY = rect.height / 2;
+                        
+                        // Max rotation of 10 degrees. Increase or decrease the '10' to make the effect stronger/weaker.
+                        const rotateX = ((y - centerY) / centerY) * -10;
+                        const rotateY = ((x - centerX) / centerX) * 10;
+                        
+                        // Preserve existing CSS hover effects along with the new 3D tilt
+                        let baseTransform = '';
+                        if (this.classList.contains('project-card')) {
+                            baseTransform = 'translateY(-10px)';
+                        } else if (this.classList.contains('skill-card')) {
+                            baseTransform = 'scale(1.05)';
+                        }
+                        
+                        this.style.transform = `perspective(1000px) ${baseTransform} rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                        this.style.transition = 'transform 0.1s ease-out, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease';
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        this.style.transform = ''; // Clear inline styles so CSS can handle the reset animation
+                        this.style.transition = 'all 0.3s ease';
+                    });
+                });
+            }
+
+            function showSuccessPopup() {
+                const popup = document.getElementById('success-popup');
+                popup.classList.add('show');
+                setTimeout(() => {
+                    popup.classList.remove('show');
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
